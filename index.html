@@ -349,7 +349,7 @@
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 mb-6">
                 <div class="flex items-center justify-between mb-2">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-navy-800">Enquiry Summary</h3>
-                    <span class="text-xs text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full font-semibold">Saved to Sheet</span>
+                    <span id="sheetStatusBadge" class="text-xs text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full font-semibold">Saved to Sheet</span>
                 </div>
                 <pre id="summaryText" class="whitespace-pre-wrap font-sans text-sm text-slate-800 leading-relaxed"></pre>
             </div>
@@ -382,8 +382,8 @@
     </main>
 
     <script>
-        // Google Apps Script Web App URL (Already connected!)
-        const GOOGLE_SHEET_SCRIPT_URL = 'https://docs.google.com/spreadsheets/d/1nz-l0Bx7oIFZP-C-yLBDp7yT80dS23orXYvT8vf1Wak/edit?usp=sharing';
+        // Google Apps Script Web App URL (must end with /exec and be deployed as "Anyone")
+        const GOOGLE_SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbYt4zJuudO4h8trr6ZH0w5Kp3OunZzR7xen1lzPU4y_DFfzML0Z0bYgGr5ro8D71D-mkQ/exec';
 
         let latestSummaryMessage = '';
 
@@ -519,17 +519,37 @@
                 message
             };
 
-           try {
-    await fetch(GOOGLE_SHEET_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: JSON.stringify(payload)
-    });
-} catch (err) {
-    console.error('Google Sheet submission error:', err);
-    alert('Could not sync to Google Sheet: ' + (err && err.message ? err.message : err));
-}
+            let savedToSheet = false;
+            const trimmedUrl = typeof GOOGLE_SHEET_SCRIPT_URL === 'string' ? GOOGLE_SHEET_SCRIPT_URL.trim() : '';
+            const isValidScriptUrl = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec\/?$/.test(trimmedUrl);
 
+            if (isValidScriptUrl) {
+                try {
+                    await fetch(trimmedUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+                    savedToSheet = true;
+                } catch (err) {
+                    console.error('Google Sheet submission error:', err);
+                    savedToSheet = false;
+                }
+            } else {
+                console.warn('Invalid or missing GOOGLE_SHEET_SCRIPT_URL:', GOOGLE_SHEET_SCRIPT_URL);
+            }
+
+            const statusBadge = document.getElementById('sheetStatusBadge');
+            if (statusBadge) {
+                if (savedToSheet) {
+                    statusBadge.textContent = 'Sent to Sheet';
+                    statusBadge.className = 'text-xs text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full font-semibold';
+                } else {
+                    statusBadge.textContent = 'Check Sheet URL';
+                    statusBadge.className = 'text-xs text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full font-semibold';
+                }
+            }
 
             // Build summary message for WhatsApp copy
             latestSummaryMessage =
@@ -554,3 +574,4 @@ Message / Questions: ${message || 'None'}`;
     </script>
 </body>
 </html>
+```[cite: 1]
