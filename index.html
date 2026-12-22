@@ -519,16 +519,17 @@
                 message
             };
 
-            try {
-                await fetch(GOOGLE_SHEET_SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-            } catch (err) {
-                console.error('Google Sheet submission error:', err);
-            }
+           try {
+    await fetch(GOOGLE_SHEET_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify(payload)
+    });
+} catch (err) {
+    console.error('Google Sheet submission error:', err);
+    alert('Could not sync to Google Sheet: ' + (err && err.message ? err.message : err));
+}
+
 
             // Build summary message for WhatsApp copy
             latestSummaryMessage =
