@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One To One Tuition Academy — Student Enquiry Form</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                            950: '#090e1a',
+                        },
+                        emerald: {
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .pill-input:checked + .pill-label {
+            background-color: #059669;
+            border-color: #059669;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+        }
+        .pill-input:focus-visible + .pill-label {
+            outline: 2px solid #1e3a8a;
+            outline-offset: 2px;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen py-6 px-3 sm:py-10 sm:px-6 font-sans">
+
+    <!-- Main App Container -->
+    <main class="max-w-2xl mx-auto">
+
+        <!-- Header Card -->
+        <header class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-900 text-white rounded-t-3xl p-6 sm:p-8 shadow-lg relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-600"></div>
+
+            <div class="flex flex-col items-center text-center space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center mb-1">
+                    <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">One To One Tuition Academy</h1>
+                    <p class="text-emerald-300 font-semibold text-base sm:text-lg mt-1">Student Enquiry Form</p>
+                </div>
+
+                <p class="text-slate-200 text-sm sm:text-base font-medium">One Student. One Teacher. Full Attention.</p>
+
+                <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-slate-100 backdrop-blur-sm">
+                    Classes 4th to 12th &nbsp;|&nbsp; All Boards &nbsp;|&nbsp; English Medium &nbsp;|&nbsp; Online &amp; Offline Tuition
+                </div>
+
+                <p class="text-xs sm:text-sm font-semibold text-amber-300 tracking-wide uppercase pt-1">
+                    Inquiry Now — Limited Seats Available!
+                </p>
+
+                <div class="mt-2 pt-3 border-t border-white/15 w-full flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
+                    <span class="text-sm text-slate-200 font-medium">
+                        Call / WhatsApp: <strong class="text-white tracking-wide">9049060715</strong>
+                    </span>
+                    <button type="button" id="copyNumberBtn" onclick="copyText('9049060715', 'copyNumberBtn', 'Copy Number', 'Copied!')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-semibold transition-all shadow-sm cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Copy Number</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Form Card Container -->
+        <section id="formSection" class="bg-white rounded-b-3xl shadow-lg p-6 sm:p-8 border-x border-b border-slate-200">
+            <form id="enquiryForm" novalidate class="space-y-6">
+
+                <!-- 1. Parent / Guardian Name -->
+                <div>
+                    <label for="parentName" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                        1. Parent / Guardian Name <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="parentName" name="parentName" required placeholder="Enter parent or guardian's full name"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                    <p id="err-parentName" class="hidden text-xs text-red-600 mt-1.5 font-medium">Please enter the parent / guardian name.</p>
+                </div>
+
+                <!-- 2. Student Name -->
+                <div>
+                    <label for="studentName" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                        2. Student Name <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="studentName" name="studentName" required placeholder="Enter student's full name"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                    <p id="err-studentName" class="hidden text-xs text-red-600 mt-1.5 font-medium">Please enter the student's name.</p>
+                </div>
+
+                <!-- 3. WhatsApp / Contact Number -->
+                <div>
+                    <label for="contactNumber" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                        3. WhatsApp / Contact Number <span class="text-red-500">*</span>
+                    </label>
+                    <input type="tel" id="contactNumber" name="contactNumber" required maxlength="10" inputmode="numeric" placeholder="Enter 10-digit mobile number"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                    <p id="err-contactNumber" class="hidden text-xs text-red-600 mt-1.5 font-medium">Please enter a valid 10-digit WhatsApp / contact number.</p>
+                </div>
+
+                <!-- 4. Student's Class -->
+                <div>
+                    <label for="studentClass" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                        4. Student's Class <span class="text-red-500">*</span>
+                    </label>
+                    <select id="studentClass" name="studentClass" required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        <option value="">-- Select Class --</option>
+                        <option value="4th">4th</option>
+                        <option value="5th">5th</option>
+                        <option value="6th">6th</option>
+                        <option value="7th">7th</option>
+                        <option value="8th">8th</option>
+                        <option value="9th">9th</option>
+                        <option value="10th">10th</option>
+                        <option value="11th">11th</option>
+                        <option value="12th">12th</option>
+                    </select>
+                    <p id="err-studentClass" class="hidden text-xs text-red-600 mt-1.5 font-medium">Please select the student's class.</p>
+                </div>
+
+                <!-- 5. Board (Radio Pills) -->
+                <div>
+                    <span class="block text-sm font-semibold text-navy-900 mb-2">
+                        5. Board <span class="text-red-500">*</span>
+                    </span>
+                    <div class="flex flex-wrap gap-2.5">
+                        <div>
+                            <input type="radio" id="board-cbse" name="board" value="CBSE" class="sr-only pill-input">
+                            <label for="board-cbse" class="pill-label inline-block px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium cursor-pointer transition select-none">CBSE</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="board-icse" name="board" value="ICSE" class="sr-only pill-input">
+                            <label for="board-icse" class="pill-label inline-block px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium cursor-pointer transition select-none">ICSE</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="board-state" name="board" value="State Board (Maharashtra / SSC / HSC)" class="sr-only pill-input">
+                            <label for="board-state" class="pill-label inline-block px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium cursor-pointer transition select-none">State Board (Maharashtra / SSC / HSC)</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="board-other" name="board" value="Other" class="sr-only pill-input">
+                            <label for="board-other" class="pill-label inline-block px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium cursor-pointer transition select-none">Other</label>
+                        </div>
+                    </div>
+                    <p id="err-board" class="hidden text-xs text-red-600 mt-1.5 font-medium">Please select a board.</p>
+                </div>
+
+                <!-- 6. Preferred Mode of Tuition (Radio Pills) -->
+                <div>
+                    <span class="block text-sm font-semibold text-navy-900 mb-2">
+                        6. Preferred Mode of Tuition <span class="text-red-500">*</span>
+                    </span>
+                    <div class="flex flex-wrap gap-2.5">
+                        <div>
+                            <input type="radio" id="mode-online" name="mode" value="Online (Live 1-on-1)" class="sr-only pill-input">
+                            <label for="mode-online" class="pill-label inline-block px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium cursor-pointer transition select-none">Online (Live 1-on-1)</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="mode-offline" name="mode" value="Offline (In-person)" class="sr-only pill-input">
+                            <label for="mode-offline" class="pill-label inline-block px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium cursor-pointer transition select-none">Offline (In-person)</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="mode-either" name="mode" value="Either" class="sr-only pill-input">
+                            <label for="mode-either" class="pill-label inline-block px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium cursor-pointer transition select-none">Either</label>
+                        </div>
+                    </div>
+                    <p id="err-mode" class="hidden text-xs text-red-600 mt-1.5 font-medium">Please select a preferred mode of tuition.</p>
+                </div>
+
+                <!-- 7. Subjects Needed (Checkboxes) -->
+                <div>
+                    <span class="block text-sm font-semibold text-navy-900 mb-2">
+                        7. Subjects Needed <span class="text-red-500">*</span>
+                        <span class="text-xs font-normal text-slate-500 ml-1">(Select at least one)</span>
+                    </span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="subjects" value="Mathematics" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800 font-medium">Mathematics</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="subjects" value="Science" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800 font-medium">Science</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="subjects" value="English" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800 font-medium">English</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="subjects" value="Social Studies" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800 font-medium">Social Studies</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="subjects" value="Physics" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800 font-medium">Physics</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="subjects" value="Chemistry" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800 font-medium">Chemistry</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="subjects" value="Biology" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800 font-medium">Biology</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="subjects" value="All Subjects" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800 font-medium">All Subjects</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition sm:col-span-2">
+                            <input type="checkbox" name="subjects" value="Other" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800 font-medium">Other</span>
+                        </label>
+                    </div>
+                    <p id="err-subjects" class="hidden text-xs text-red-600 mt-1.5 font-medium">Please select at least one subject.</p>
+                </div>
+
+                <!-- 8. Current Challenges (Optional Checkboxes) -->
+                <div>
+                    <span class="block text-sm font-semibold text-navy-900 mb-2">
+                        8. Current Challenges <span class="text-xs font-normal text-slate-500">(Optional)</span>
+                    </span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="challenges" value="Difficulty in understanding concepts" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800">Difficulty in understanding concepts</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="challenges" value="Fear of Maths or Science" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800">Fear of Maths or Science</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="challenges" value="Forgetting what they study" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800">Forgetting what they study</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="challenges" value="Lack of confidence" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800">Lack of confidence</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="challenges" value="Need help with homework" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800">Need help with homework</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                            <input type="checkbox" name="challenges" value="Low marks in exams" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-800">Low marks in exams</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 9. Preferred Time Slot (Optional Radio Pills) -->
+                <div>
+                    <span class="block text-sm font-semibold text-navy-900 mb-2">
+                        9. Preferred Time Slot <span class="text-xs font-normal text-slate-500">(Optional)</span>
+                    </span>
+                    <div class="flex flex-wrap gap-2.5">
+                        <div>
+                            <input type="radio" id="slot-morning" name="timeSlot" value="Morning" class="sr-only pill-input">
+                            <label for="slot-morning" class="pill-label inline-block px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium cursor-pointer transition select-none">Morning</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="slot-afternoon" name="timeSlot" value="Afternoon" class="sr-only pill-input">
+                            <label for="slot-afternoon" class="pill-label inline-block px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium cursor-pointer transition select-none">Afternoon</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="slot-evening" name="timeSlot" value="Evening" class="sr-only pill-input">
+                            <label for="slot-evening" class="pill-label inline-block px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium cursor-pointer transition select-none">Evening</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="slot-flexible" name="timeSlot" value="Flexible" class="sr-only pill-input">
+                            <label for="slot-flexible" class="pill-label inline-block px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium cursor-pointer transition select-none">Flexible</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. Any Message or Questions? -->
+                <div>
+                    <label for="message" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                        10. Any Message or Questions? <span class="text-xs font-normal text-slate-500">(Optional)</span>
+                    </label>
+                    <textarea id="message" name="message" rows="3" placeholder="Share any specific goals, timing preferences, or questions..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition resize-y"></textarea>
+                </div>
+
+                <!-- Inline Validation Summary Banner -->
+                <div id="formErrorBanner" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
+                    Please fill in all required fields highlighted above before submitting.
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn"
+                    class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-navy-900 to-navy-800 hover:from-navy-800 hover:to-navy-900 text-white font-bold text-base shadow-md hover:shadow-lg active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">
+                    <span id="submitBtnText">Submit Enquiry</span>
+                    <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- Confirmation Screen -->
+        <section id="confirmationSection" class="hidden bg-white rounded-b-3xl shadow-lg p-6 sm:p-8 border-x border-b border-slate-200 fade-in">
+            <div class="flex flex-col items-center text-center mb-6">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-navy-900 mb-2">Enquiry Received!</h2>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed max-w-lg">
+                    Thank you for your enquiry with One To One Tuition Academy! Our team will contact you shortly on WhatsApp/Phone. For immediate assistance, call or WhatsApp 9049060715.
+                </p>
+            </div>
+
+            <!-- Formatted Summary Box -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 mb-6">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-navy-800">Enquiry Summary</h3>
+                    <span class="text-xs text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full font-semibold">Saved to Sheet</span>
+                </div>
+                <pre id="summaryText" class="whitespace-pre-wrap font-sans text-sm text-slate-800 leading-relaxed"></pre>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" id="copySummaryBtn" onclick="copySummary()"
+                    class="flex-1 py-3 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm sm:text-base shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                    <span>Copy Enquiry Message</span>
+                </button>
+                <button type="button" onclick="resetForm()"
+                    class="flex-1 py-3 px-5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-navy-900 font-semibold text-sm sm:text-base transition cursor-pointer">
+                    Submit Another Enquiry
+                </button>
+            </div>
+
+            <p class="text-center text-xs text-slate-500 mt-4">
+                Tip: Tap "Copy Enquiry Message" above and paste it in WhatsApp to <strong>9049060715</strong>.
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-slate-500 mt-6 pb-4">
+            &copy; One To One Tuition Academy &bull; One Student. One Teacher. Full Attention.
+        </footer>
+
+    </main>
+
+    <script>
+        // Google Apps Script Web App URL (Already connected!)
+        const GOOGLE_SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbYt4zJuudO4h8trr6ZH0w5Kp3OunZzR7xen1lzPU4y_DFfzML0Z0bYgGr5ro8D71D-mkQ/exec';
+
+        let latestSummaryMessage = '';
+
+        // Restrict contact number input to 10 digits only
+        const contactInput = document.getElementById('contactNumber');
+        contactInput.addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 10);
+        });
+
+        function copyText(text, btnId, defaultLabel, copiedLabel) {
+            try {
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = text;
+                tempTextarea.style.position = 'fixed';
+                tempTextarea.style.left = '-9999px';
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempTextarea);
+
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    const span = btn.querySelector('span');
+                    if (span) {
+                        span.textContent = copiedLabel;
+                        setTimeout(() => {
+                            span.textContent = defaultLabel;
+                        }, 2000);
+                    }
+                }
+            } catch (err) {
+                console.error('Copy failed:', err);
+            }
+        }
+
+        function copySummary() {
+            copyText(latestSummaryMessage, 'copySummaryBtn', 'Copy Enquiry Message', 'Copied! Paste on WhatsApp');
+        }
+
+        function setFieldError(id, hasError) {
+            const el = document.getElementById('err-' + id);
+            if (el) {
+                el.classList.toggle('hidden', !hasError);
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('enquiryForm').reset();
+            document.getElementById('confirmationSection').classList.add('hidden');
+            document.getElementById('formSection').classList.remove('hidden');
+            document.getElementById('formErrorBanner').classList.add('hidden');
+            const submitBtn = document.getElementById('submitBtn');
+            const submitBtnText = document.getElementById('submitBtnText');
+            submitBtn.disabled = false;
+            submitBtnText.textContent = 'Submit Enquiry';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('enquiryForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            let isValid = true;
+
+            // 1. Parent Name
+            const parentName = document.getElementById('parentName').value.trim();
+            setFieldError('parentName', !parentName);
+            if (!parentName) isValid = false;
+
+            // 2. Student Name
+            const studentName = document.getElementById('studentName').value.trim();
+            setFieldError('studentName', !studentName);
+            if (!studentName) isValid = false;
+
+            // 3. WhatsApp / Contact Number
+            const contactNumber = document.getElementById('contactNumber').value.trim();
+            const validPhone = /^\d{10}$/.test(contactNumber);
+            setFieldError('contactNumber', !validPhone);
+            if (!validPhone) isValid = false;
+
+            // 4. Student's Class
+            const studentClass = document.getElementById('studentClass').value;
+            setFieldError('studentClass', !studentClass);
+            if (!studentClass) isValid = false;
+
+            // 5. Board
+            const boardEl = document.querySelector('input[name="board"]:checked');
+            const board = boardEl ? boardEl.value : '';
+            setFieldError('board', !board);
+            if (!board) isValid = false;
+
+            // 6. Preferred Mode
+            const modeEl = document.querySelector('input[name="mode"]:checked');
+            const mode = modeEl ? modeEl.value : '';
+            setFieldError('mode', !mode);
+            if (!mode) isValid = false;
+
+            // 7. Subjects Needed
+            const subjects = [...document.querySelectorAll('input[name="subjects"]:checked')].map(el => el.value);
+            setFieldError('subjects', subjects.length === 0);
+            if (subjects.length === 0) isValid = false;
+
+            // Optional fields
+            const challenges = [...document.querySelectorAll('input[name="challenges"]:checked')].map(el => el.value);
+            const timeSlotEl = document.querySelector('input[name="timeSlot"]:checked');
+            const timeSlot = timeSlotEl ? timeSlotEl.value : 'Not specified';
+            const message = document.getElementById('message').value.trim();
+
+            const errorBanner = document.getElementById('formErrorBanner');
+            if (!isValid) {
+                errorBanner.classList.remove('hidden');
+                errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            errorBanner.classList.add('hidden');
+
+            // Loading state
+            const submitBtn = document.getElementById('submitBtn');
+            const submitBtnText = document.getElementById('submitBtnText');
+            submitBtn.disabled = true;
+            submitBtnText.textContent = 'Submitting...';
+
+            // Payload for Google Sheet
+            const payload = {
+                parentName,
+                studentName,
+                contactNumber,
+                studentClass,
+                board,
+                mode,
+                subjects,
+                challenges,
+                timeSlot,
+                message
+            };
+
+            try {
+                await fetch(GOOGLE_SHEET_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (err) {
+                console.error('Google Sheet submission error:', err);
+            }
+
+            // Build summary message for WhatsApp copy
+            latestSummaryMessage =
+`New Student Enquiry — One To One Tuition Academy
+
+Parent / Guardian: ${parentName}
+Student Name: ${studentName}
+WhatsApp / Contact: ${contactNumber}
+Class: ${studentClass}
+Board: ${board}
+Preferred Mode: ${mode}
+Subjects Needed: ${subjects.join(', ')}
+Current Challenges: ${challenges.length ? challenges.join(', ') : 'None specified'}
+Preferred Time Slot: ${timeSlot}
+Message / Questions: ${message || 'None'}`;
+
+            document.getElementById('summaryText').textContent = latestSummaryMessage;
+            document.getElementById('formSection').classList.add('hidden');
+            document.getElementById('confirmationSection').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
